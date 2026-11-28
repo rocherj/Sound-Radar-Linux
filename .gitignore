@@ -1,0 +1,63 @@
+# Build trees
+build/
+build-*/
+cmake-build-*/
+_deps/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+
+# Object files, libraries and binaries
+*.o
+*.obj
+*.lo
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+sound-radar
+mapping_test
+
+# Precompiled headers and dependency files
+*.gch
+*.pch
+*.d
+*.dSYM/
+*.mod
+
+# Debug output of the overlay
+*.ppm
+*.pgm
+core
+core.*
+vgcore.*
+perf.data
+perf.data.old
+
+# Editor and IDE state
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.user
+.clangd/
+.cache/
+
+# Local environment and configuration
+.env
+.env.*
+*.local
+*.conf.local
+notes/
+TODO.local

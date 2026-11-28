@@ -1,0 +1,25 @@
+# Sound-Radar-Linux - read-only access to relative pointer devices.
+#
+# The overlay is click-through and never grabs the mouse, so the radar
+# rotation is read from the raw device stream:
+#
+#   * X11 / XWayland games: XInput2 raw motion, no special permission needed.
+#   * Wayland native games : evdev (/dev/input/event*), which is root:input
+#     0660 by default. TAG+="uaccess" grants an ACL to the user of the active
+#     seat (systemd-logind), so joining the "input" group is not required.
+#
+# Only mice and touchpads are touched: keyboards (which also live under
+# /dev/input/event*) are deliberately left out of the rule.
+#
+# IMPORTANT: the file must be numbered below 73, because systemd's
+# 73-seat-late.rules is what turns TAG+="uaccess" into a logind ACL. A "99-"
+# prefix is processed too late and silently grants nothing.
+#
+# Install:
+#   sudo cp udev/70-sound-radar-input.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger --subsystem-match=input
+# (setup.sh does all of that for you.)
+
+KERNEL=="event*", SUBSYSTEM=="input", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
+KERNEL=="event*", SUBSYSTEM=="input", ENV{ID_INPUT_TOUCHPAD}=="1", TAG+="uaccess"
