@@ -702,7 +702,7 @@ int runChannelProbe(const AppOptions& options) {
     }
     capture.stop();
 
-    std::printf("\n[probe] %.0f s d'ecoute sur '%s' (%d canaux)\n", options.probeSeconds,
+    std::printf("\n[probe] listening for %.0f s on '%s' (%d channels)\n", options.probeSeconds,
                 options.audio.targetNode.c_str(), options.audio.channels);
     for (int i = 0; i < sonar::kChannels; ++i) {
         const float level = peak[static_cast<std::size_t>(i)];
@@ -712,14 +712,14 @@ int runChannelProbe(const AppOptions& options) {
         for (int b = 0; b < bars; ++b) std::printf("#");
         std::printf("\n");
     }
-    std::printf("  intensite globale max: %.1f %%\n", 100.0f * peakIntensity);
+    std::printf("  peak global intensity: %.1f %%\n", 100.0f * peakIntensity);
 
     // Direction the radar currently draws, in degrees
     // (0 = right, 90 = rear, 180 = left, 270 = front).
     const sonar::RadarFrame last = capture.latestFrame();
     const float deg = std::atan2(last.direction.y, last.direction.x) * 180.0f / 3.14159265358979f;
-    std::printf("  direction: %.0f deg (intensite %.0f %%, %s)\n", deg,
-                100.0f * last.intensity, last.dominant >= 0 ? "localisee" : "tenue");
+    std::printf("  direction: %.0f deg (intensity %.0f %%, %s)\n", deg,
+                100.0f * last.intensity, last.dominant >= 0 ? "located" : "held");
     return 0;
 }
 

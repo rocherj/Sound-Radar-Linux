@@ -9,6 +9,9 @@ virtual sink, computes one direction vector and one intensity from the eight
 channels, and draws the result as a wireframe sphere with a particle trail,
 using Dear ImGui and OpenGL.
 
+The overlay has been tested on CachyOS (Arch Linux) with a Wayland session,
+on Hunt: Showdown and Minecraft, and with eight-channel test files.
+
 ## Features
 
 * 7.1 (8 channels) capture through the PipeWire `pw_stream` API, monitor ports
@@ -29,6 +32,19 @@ using Dear ImGui and OpenGL.
 * Optional loopback so the game stays audible on the physical output while
   being analysed.
 
+## Tested configurations
+
+The following games were used for the in-game validation of the overlay, with
+their own surround output routed to the virtual sink.
+
+| Game | Audio path | Notes |
+| --- | --- | --- |
+| Hunt: Showdown | CryEngine, 7.1 output | routed to the virtual sink through the default output device and `pavucontrol` |
+| Minecraft (Java) | OpenAL, XWayland | routed to the virtual sink; mouse rotation read through XInput2 |
+
+Any application that can output eight discrete channels to the `SoundRadar`
+sink is supported; those two games are the reference cases, not a limitation.
+
 ## Requirements
 
 * CachyOS or Arch Linux, Wayland session with a compositor supporting
@@ -48,7 +64,7 @@ cmake  ninja  make  git  pkgconf  mesa  libglvnd
 ## Compilation
 
 ```bash
-git clone <repository-url> Sound-Radar-Linux
+git clone https://github.com/rocherj/Sound-Radar-Linux.git
 cd Sound-Radar-Linux
 ./setup.sh                 # dependencies, virtual sink, udev rule
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
