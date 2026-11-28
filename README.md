@@ -14,11 +14,12 @@ on Hunt: Showdown and Minecraft, and with eight-channel test files.
 
 ## Demonstration
 
-Recording of the overlay running in game: 15 s, 1080p, with sound.
+Video, 15 s, 1080p, with sound:
+<https://www.youtube.com/watch?v=jr2-iOWVl2k>
 
-[![Demonstration of the overlay](media/showcase-poster.jpg)](media/showcase.mp4)
+[![The overlay in game](media/showcase.png)](https://www.youtube.com/watch?v=jr2-iOWVl2k)
 
-The image is a link to the video, which plays directly in the browser.
+The screenshot is a link to the video.
 
 ## Features
 
