@@ -12,6 +12,14 @@ using Dear ImGui and OpenGL.
 The overlay has been tested on CachyOS (Arch Linux) with a Wayland session,
 on Hunt: Showdown and Minecraft, and with eight-channel test files.
 
+## Demonstration
+
+Recording of the overlay running in game: 15 s, 1080p, with sound.
+
+[![Demonstration of the overlay](media/showcase-poster.jpg)](media/showcase.mp4)
+
+The image is a link to the video, which plays directly in the browser.
+
 ## Features
 
 * 7.1 (8 channels) capture through the PipeWire `pw_stream` API, monitor ports
