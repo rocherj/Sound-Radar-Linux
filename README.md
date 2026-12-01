@@ -228,6 +228,12 @@ but is broader than necessary.
 * Click-through is applied on the GTK window and on the Wayland surface
   (empty `wl_surface_set_input_region`).
 
+## Third-party assets
+
+The demonstration screenshot and video show Hunt: Showdown. The game and its
+visual assets belong to Crytek; they are used here only to illustrate the
+overlay.
+
 ## License
 
 MIT, see `LICENSE`.
